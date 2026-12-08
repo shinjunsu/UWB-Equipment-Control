@@ -8,7 +8,7 @@ public sealed class LoadingSequence
 {
     private readonly IMachineInputs _inputs;
 
-    public LoadingState State { get; private set; } = LoadingState.WaitBracket;
+    public LoadingBracketState State { get; private set; } = LoadingBracketState.WaitBracket;
 
     public LoadingSequence(IMachineInputs inputs) => _inputs = inputs;
 
@@ -16,24 +16,24 @@ public sealed class LoadingSequence
     {
         switch (State)
         {
-            case LoadingState.WaitBracket:
+            case LoadingBracketState.WaitBracket:
                 if (_inputs.DI_BracketPresent)
-                    State = LoadingState.WaitConfirm;
+                    State = LoadingBracketState.WaitConfirm;
                 break;
 
-            case LoadingState.WaitConfirm:
+            case LoadingBracketState.WaitConfirm:
                 if (!_inputs.DI_BracketPresent)
-                    State = LoadingState.WaitBracket;      // 브라켓이 빠지면 알람 없이 대기로 복귀
+                    State = LoadingBracketState.WaitBracket;      // 브라켓이 빠지면 알람 없이 대기로 복귀
                 else if (_inputs.DI_CurtainClear)
-                    State = LoadingState.Complete;         // 작업자가 밖으로 나감
+                    State = LoadingBracketState.Complete;         // 작업자가 밖으로 나감
                 break;
 
-            case LoadingState.Complete:
+            case LoadingBracketState.Complete:
                 if (!_inputs.DI_BracketPresent)
-                    State = LoadingState.Error;      // 브라켓이 사라지면 완료 해제
+                    State = LoadingBracketState.Error;      // 브라켓이 사라지면 완료 해제
                 break;
 
-            case LoadingState.Error:
+            case LoadingBracketState.Error:
                 break;
         }
     }

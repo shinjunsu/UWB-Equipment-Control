@@ -48,6 +48,6 @@ internal class Program
     static void Show(string label, VirtualIO io, LoadingSequence seq)
     {
         seq.Update();
-        Console.WriteLine($"{label,-30} Bracket={io.BracketPresent,-5} CurtainClear={io.CurtainClear,-5} → {seq.State}");
+        Console.WriteLine($"{label,-30} Bracket={io.DI_BracketPresent,-5} CurtainClear={io.DI_CurtainClear,-5} → {seq.State}");
     }
 }

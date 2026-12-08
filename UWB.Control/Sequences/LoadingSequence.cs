@@ -17,19 +17,19 @@ public sealed class LoadingSequence
         switch (State)
         {
             case LoadingState.WaitBracket:
-                if (_inputs.BracketPresent)
+                if (_inputs.DI_BracketPresent)
                     State = LoadingState.WaitConfirm;
                 break;
 
             case LoadingState.WaitConfirm:
-                if (!_inputs.BracketPresent)
+                if (!_inputs.DI_BracketPresent)
                     State = LoadingState.WaitBracket;      // 브라켓이 빠지면 알람 없이 대기로 복귀
-                else if (_inputs.CurtainClear)
+                else if (_inputs.DI_CurtainClear)
                     State = LoadingState.Complete;         // 작업자가 밖으로 나감
                 break;
 
             case LoadingState.Complete:
-                if (!_inputs.BracketPresent)
+                if (!_inputs.DI_BracketPresent)
                     State = LoadingState.Error;      // 브라켓이 사라지면 완료 해제
                 break;
 

@@ -30,7 +30,7 @@ public sealed class LoadingSequence
 
             case LoadingBracketState.Complete:
                 if (!_inputs.DI_BracketPresent)
-                    State = LoadingBracketState.Error;      // 브라켓이 사라지면 완료 해제
+                    State = LoadingBracketState.Error;      // 브라켓이 이탈하면 알람 발생(타이머 설정)
                 break;
 
             case LoadingBracketState.Error:

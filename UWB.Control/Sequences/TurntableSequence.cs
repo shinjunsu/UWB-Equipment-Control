@@ -30,7 +30,7 @@ public sealed class TurntableSequence
 
             case TurntableState.WaitCondition:
                 if (_loading.State == LoadingBracketState.Complete &&
-                    _inputs.DI_BracketPresent && _inputs.DI_CurtainClear)
+                    _inputs.DI_BracketPresent(Index) && _inputs.DI_CurtainClear)
                 {
                     State = TurntableState.Rotating;
                     _rotatingTicks = 0;
@@ -41,6 +41,7 @@ public sealed class TurntableSequence
                 if (_inputs.DI_IndexInPosition)
                 {
                     Index = (Index + 1) % PositionCount;
+                    _loading.OnJigArrived(Index);
                     State = TurntableState.WaitCondition;
                 }
                 else
